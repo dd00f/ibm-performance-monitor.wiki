@@ -30,7 +30,9 @@ It is bundled in the CacheMeasurementServletFilter.jar
 # How To Configure
 
 The filter  will use the following logger to enable/disable the capture of servlet events :
-com.ibm.commerce.cache.servlet.filter.CachePerformanceLogger
+
+com.ibm.service.entry.ServletEntryLogger : Logs only the servlet entry messagse from external sources.
+com.ibm.service.detailed.ServletLogger : Logs cross servlet request such as JSP insertions.
 
 With a log level of FINE or lower, performance metrics will be captured.
 
