@@ -21,10 +21,10 @@ Here is a sample report :
 The report sample above can be read as :
 
 * The servlet request for /shoppingCart took on average 7.1 seconds to execute
-The "delta" nodes represent system idle time between requests. So 3.9 seconds were spent doing unmeasured operations.
-Among the 7.1 seconds, the 2 longest child operations are :
-* The inventory JSP at 1.9 seconds
-* The cartItems JSP at 1.2 seconds
+ * The "delta" nodes represent system idle time between requests. So 3.9 seconds were spent doing unmeasured operations.
+* Among the 7.1 seconds, the 2 longest child operations are :
+ * The inventory JSP at 1.9 seconds
+ * The cartItems JSP at 1.2 seconds
 
 The sack reports can be expanded further to display all the child operations that were performed, as long as the proper data was captured.
  
