@@ -9,7 +9,7 @@ By default, the Cache Measurement tool will load a file named analysis.propertie
 
 It is possible to specify a different file name when starting the tool as the first argument.
 
-Example : java -jar CacheMeasurement.jar C:\myfolder\my-analysis.properties
+Example : java -jar com.ibm.profiler.core-1.3.0.0.jar C:\myfolder\my-analysis.properties
 
 Sample analysis.properties file : 
 ```
@@ -115,17 +115,17 @@ callerOutputDir=./reports/caller
 
 # 3 - Execute the analysis
 
-Option 1 : Java can execute the CacheMeasurement.jar directly.
+Option 1 : Java can execute the com.ibm.profiler.core-1.3.0.0.jar directly.
 
 Ensure that all the Jars packaged with the tool are present in the classpath.
 
-Example : java -cp commons-lang-2.4.jar;CacheMeasurement.jar;derby-10.9.1.0.jar;derbyclient-10.9.1.0.jar -jar CacheMeasurement.jar
+Example : java -cp commons-lang3-3.1.jar;com.ibm.profiler.core-1.3.0.0.jar;./lib/db-derby-10.10/derby.jar;./lib/db-derby-10.10/derbyclient.jar -jar com.ibm.profiler.core-1.3.0.0.jar
  
 Option 2 : Execute Java by specifying the main class to start the tool : com.ibm.commerce.cache.AnalyzeMetricFile
 
 Ensure that all the Jars packaged with the tool are present in the classpath.
 
-Example : java -cp commons-lang-2.4.jar;CacheMeasurement.jar;derby-10.9.1.0.jar;derbyclient-10.9.1.0.jar com.ibm.commerce.cache.AnalyzeMetricFile
+Example : java -cp commons-lang3-3.1.jar;com.ibm.profiler.core-1.3.0.0.jar;./lib/db-derby-10.10/derby.jar;./lib/db-derby-10.10/derbyclient.jar com.ibm.commerce.cache.AnalyzeMetricFile
  
 # How long does it take the analyze the metrics ?
 
