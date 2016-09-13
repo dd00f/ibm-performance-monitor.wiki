@@ -17,6 +17,51 @@ For example, in your JVM startup arguments, you can add the agent this way :
 
     -javaagent:/lib/jmxtrans-agent-1.0.10-SNAPSHOT.jar=/lib/jmxtrans-agent.xml
 
+## Configuring JMXTrans agent
+
+The jmxtrans-agent.xml file will specify which metric to extract. 
+
+A few important things to note about this file : 
+
+### Running totals vs Intervals
+
+You can differentiate between running totals and time based interval metrics using the following syntax:
+
+Running totals : 
+
+    <query objectName="com.ibm.profiler:ID=JDBC_All_Operations,interval=*,MetricType=TotalLogEntry" 
+    attribute="CallCount"/>
+
+Intervals : 
+
+    <query objectName="com.ibm.profiler:ID=JDBC_All_Operations,interval=*,MetricType=TimeIntervalLogEntry" 
+    attribute="CallCount"/>
+
+### Wildcard patterns
+
+Wildcards can be used to fetch all the metrics which match a specific pattern. For example : 
+
+    <query objectName="com.ibm.profiler:ID=&quot;Servlet : Request*&quot;,interval=*,MetricType=TotalLogEntry" 
+    attribute="CallCount"/>
+
+This example will capture all the request that contain the prefix "Servlet : Request"
+
+### Use Quotes in operation names containing spaces
+
+If the operation name doesn't contain spaces, no quotes are required. If the operation name does contain spaces, then XML escaped "&quot;" characters must be included in the naming pattern.
+
+Example without spaces in the name : 
+
+    <query objectName="com.ibm.profiler:ID=JDBC_All_Operations,interval=*,MetricType=TimeIntervalLogEntry" 
+    attribute="CallCount"/>
+
+Example with spaces in the name : 
+
+    <query objectName="com.ibm.profiler:ID=&quot;Servlet : Request*&quot;,interval=*,MetricType=TotalLogEntry" 
+    attribute="CallCount"/>
+
+### Full sample
+
 Here is a sample jmxtrans-agent.xml configuration file used to extract JVM data as well as specific metrics :
 
 ```
