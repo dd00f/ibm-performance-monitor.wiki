@@ -60,6 +60,18 @@ Example with spaces in the name :
     <query objectName="com.ibm.profiler:ID=&quot;Servlet : Request*&quot;,interval=*,MetricType=TotalLogEntry" 
     attribute="CallCount"/>
 
+### Name prefix convention
+
+Metrics sent to Graphite/Grafana will contain a dotted notation prefix. We recommend to use this prefix to identify which server and application created the metrics by adjusting the "namePrefix" configuration value in the graphite output. This will enable the creation of templated Grafana dashboards that can monitor multiple servers and multiple applications.
+
+For example, modify the following configuration
+    <namePrefix>server.SERVERNAME.app.APPNAME.</namePrefix>
+
+To embed a short name for your server and your application like so : 
+    <namePrefix>server.mytestmachine.app.myapplication.</namePrefix>
+
+
+
 ### Full sample
 
 Here is a sample jmxtrans-agent.xml configuration file used to extract JVM data as well as specific metrics :
