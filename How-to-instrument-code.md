@@ -5,7 +5,8 @@ To instrument code, developers must either reuse one of the existing instrumenta
 * JDBC activity can be measured using the [JDBC Wrapper](https://github.com/dd00f/ibm-performance-monitor/wiki/Instrumenting-a-JDBC-Driver)
 * Servlet requests can be measured using a [Servlet Filter](https://github.com/dd00f/ibm-performance-monitor/wiki/Servlet-Request-Measurement)
 * Inject measurements using [AspectJ](https://github.com/dd00f/ibm-performance-monitor/wiki/AspectJ-Instrumentation)
-* Manual Instrumentation
+
+# Manual Instrumentation
 
 Here is the recommended way to manually instrument code:
 
