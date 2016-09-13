@@ -4,6 +4,8 @@ Why is the IBM performance monitor useful ?
 
 In-Memory metrics can be enabled with low overhead to monitor the performance of a production system. Paired with tools like [Grafana](https://github.com/dd00f/ibm-performance-monitor/wiki/Integration-with-Graphite-&-Grafana) & [Kibana](https://github.com/dd00f/ibm-performance-monitor/wiki/Integration-with-Kibana), those metrics can show the top 10 JDBC statements by execution count and duration to quickly identify what consumes the most resources.
 
+![Sample Grafana Dashboard](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/Grafana-Operation.png)
+
 # Easily inject code metrics and/or Trace Logs with AspectJ
 
 Using [AspectJ](https://github.com/dd00f/ibm-performance-monitor/wiki/AspectJ-Instrumentation), you can instrument a large amount of code quickly without changing your existing code.
