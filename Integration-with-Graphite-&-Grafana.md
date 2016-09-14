@@ -9,6 +9,13 @@ To enable this integration, you must follow these steps :
 2. Enable [in-memory metric gathering](https://github.com/dd00f/ibm-performance-monitor/wiki/In-Memory-Metric-Gathering).
 3. Add a monitoring agent to your JVM.
 
+##  Enable [in-memory metric gathering](https://github.com/dd00f/ibm-performance-monitor/wiki/In-Memory-Metric-Gathering).
+
+The minimum configuration to enable Graphite/Grafana integration is to enable in memory metric gathering using the following JVM property during startup :
+
+    -Dcom.ibm.logger.performanceLogger.enabled=true 
+
+
 ## Adding a monitoring agent to your JVM
 
 We use the [jmxtrans-agent](https://github.com/jmxtrans/jmxtrans-agent) in order to poll the metrics and send them to Graphite/Grafana. You can read about the agent documentation on their project page.
