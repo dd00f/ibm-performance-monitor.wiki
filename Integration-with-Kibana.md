@@ -22,14 +22,32 @@ Overall, using a mix of both tools is beneficial. We recommend using Grafana as 
 
 1. Install Elastic Search, Logstash and Kibana on a server.
 2. Load the profiler elastic search index template.
+2. Load the profiler sample dashboard in Kibana.
 3. [Instrument your code](https://github.com/dd00f/ibm-performance-monitor/wiki/How-to-instrument-code).
 4. Enable [in-memory metric gathering and a periodic CSV file printer](https://github.com/dd00f/ibm-performance-monitor/wiki/In-Memory-Metric-Gathering).
 5. Configure logstash to parse the CSV lines
 6. Install and configure FileBeat to read the CSV files.
-7. Run your application
+7. Run your application & browse the Kibana profiler dashboard.
 
-## Install Elastic Search, Logstash and Kibana
+## 1 - Install Elastic Search, Logstash and Kibana
 
-You can manually install each of those components, or leverage existing docker images that install those components for you.
+You can manually install each of those components, or leverage existing [docker images](https://github.com/deviantony/docker-elk) that install those components for you.
+
+## 2 - Load the profiler elastic search index template
+
+Download the [elastic search profiler index template](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/elastic-search/profiler.template.json)
+
+Import the file in Elastic Search using the command
+
+    curl -XPUT 'http://localhost:9200/_template/profiler' -d@./profiler.template.json
+
+## 3 - Load the profiler sample dashboard in Kibana.
+
+Within the kibana user interface, go in the "Settings" menu and import the [profiler visualizations](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/kibana/profiler-views-export.json) and the [profiler dashboard](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/kibana/profiler-dashboard-export.json).
 
 
+4. [Instrument your code](https://github.com/dd00f/ibm-performance-monitor/wiki/How-to-instrument-code).
+5. Enable [in-memory metric gathering and a periodic CSV file printer](https://github.com/dd00f/ibm-performance-monitor/wiki/In-Memory-Metric-Gathering).
+6. Configure logstash to parse the CSV lines
+7. Install and configure FileBeat to read the CSV files.
+8. Run your application & browse the Kibana profiler dashboard.
