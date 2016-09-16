@@ -45,9 +45,35 @@ Import the file in Elastic Search using the command
 
 Within the kibana user interface, go in the "Settings" menu and import the [profiler visualizations](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/kibana/profiler-views-export.json) and the [profiler dashboard](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/kibana/profiler-dashboard-export.json).
 
+## 4 - Instrument your code
 
-4. [Instrument your code](https://github.com/dd00f/ibm-performance-monitor/wiki/How-to-instrument-code).
-5. Enable [in-memory metric gathering and a periodic CSV file printer](https://github.com/dd00f/ibm-performance-monitor/wiki/In-Memory-Metric-Gathering).
-6. Configure logstash to parse the CSV lines
-7. Install and configure FileBeat to read the CSV files.
+Follow the instructions to [instrument your code](https://github.com/dd00f/ibm-performance-monitor/wiki/How-to-instrument-code).
+
+## 5 - Enable periodic CSV file printer
+
+You can follow the detailed instructions on the [startup parameters](https://github.com/dd00f/ibm-performance-monitor/wiki/In-Memory-Metric-Gathering) page. You can also use the following sample :
+
+    -Dcom.ibm.logger.performanceLogger.csvPrintIntervalName=1m
+    -Dcom.ibm.logger.performanceLogger.PeriodicMetricPrintEnabled=true
+    -Dcom.ibm.logger.performanceLogger.periodicMetricPrintClassName=com.ibm.logger.trace.CsvPerformanceLogsToFilePrinter
+    -Dcom.ibm.logger.trace.CsvPerformanceLogsToFilePrinter.csvFileNamePattern=./logs/performance-metrics-%DATE_ISO_8601%.csv
+    -Dcom.ibm.logger.performanceLogger.periodicMetricPrintIntervalInMillisecond=60000
+    -Dcom.ibm.logger.performanceLogger.intervals=1m
+    -Dcom.ibm.logger.performanceLogger.enabled=true
+
+## 6 - Configure logstash to parse the CSV lines
+
+Logstash will read the performance metrics stored in the CSV and write them to Elastic Search. To do so, you need to include filter that will detect the right type of file and use a GROK filter to parse all the CSV fields.
+
+You can use the following [sample filter](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/logstash/logstash-metric-filter.txt) to get started.
+
+
+## 7 - Install and configure FileBeat to read the CSV files.
+
+FileBeat is used to read the CSV files and send them to Logstash. Because the number of CSV files generated over time will be high, the 5.x release of FileBeat is required to ensure that file handles will be closed once the files are gone.
+
+[Sample FileBeat Prospector](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/filebeat/filebeat-metric-prospector.yml)
+
 8. Run your application & browse the Kibana profiler dashboard.
+
+Once everything is up and running, you can then browse the profiler dashboard in Kibana from which you can apply filters to isolate servers, applications and specific operation types.
