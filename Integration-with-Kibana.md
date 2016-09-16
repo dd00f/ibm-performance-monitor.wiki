@@ -74,6 +74,6 @@ FileBeat is used to read the CSV files and send them to Logstash. Because the nu
 
 [Sample FileBeat Prospector](https://raw.githubusercontent.com/dd00f/ibm-performance-monitor/master/com.ibm.profiler/src/site/filebeat/filebeat-metric-prospector.yml)
 
-8. Run your application & browse the Kibana profiler dashboard.
+## 8 - Run your application & browse the Kibana profiler dashboard.
 
 Once everything is up and running, you can then browse the profiler dashboard in Kibana from which you can apply filters to isolate servers, applications and specific operation types.
