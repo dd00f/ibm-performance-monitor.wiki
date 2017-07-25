@@ -9,12 +9,6 @@ Import the Mongo driver wrapper in your pom.xml.
       <groupId>com.ibm.profiler</groupId>
       <artifactId>com.ibm.profiler.mongo</artifactId>
       <version>${profiler.version}</version>
-      <exclusions>
-      	<exclusion>
-      		<groupId>org.apache.commons</groupId>
-      		<artifactId>commons-lang3</artifactId>
-      	</exclusion>
-      </exclusions>
     </dependency> 
 
 When your application establishes a session to MongoDB, you must wrap the connection with a profiled session:
