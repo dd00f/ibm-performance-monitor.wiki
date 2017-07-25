@@ -3,6 +3,20 @@ The cache measurement tool is bundled with a MongoDB driver wrapper that is used
  
 # How to install
 
+Import the Mongo driver wrapper in your pom.xml.
+
+    <dependency>
+      <groupId>com.ibm.profiler</groupId>
+      <artifactId>com.ibm.profiler.mongo</artifactId>
+      <version>${profiler.version}</version>
+      <exclusions>
+      	<exclusion>
+      		<groupId>org.apache.commons</groupId>
+      		<artifactId>commons-lang3</artifactId>
+      	</exclusion>
+      </exclusions>
+    </dependency> 
+
 When your application establishes a session to MongoDB, you must wrap the connection with a profiled session:
 
     import com.ibm.profiler.mongo.ProfiledMongoClient;
@@ -11,6 +25,8 @@ When your application establishes a session to MongoDB, you must wrap the connec
         	MongoClient client = ... // Create your normal MongoClient here.
         	ProfiledMongoClient profiledClient = new ProfiledMongoClient(client);
     }
+
+
 
 # How to use for logging
 
